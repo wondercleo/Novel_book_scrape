@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+import pandas as pd
 
 
 headers = {
@@ -19,15 +20,18 @@ all_scrapped_books = []
 for card in cards:
     title = card.select_one("h3 a").text
     price = card.select_one(".price_color").text.replace("£","ksh ")
-    print(title,price)
+    # print(title,price)
 
     book_items = {
         "title": title,
         "price": price
 
     }
-all_scrapped_books.append(book_items)
-print(all_scrapped_books)
+    all_scrapped_books.append(book_items)
+# print(all_scrapped_books)
+df = pd.DataFrame(all_scrapped_books)
+print(df.to_excel("scrapped_books.xlsx"))
+
 
 
 
